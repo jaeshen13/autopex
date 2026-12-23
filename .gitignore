@@ -15,3 +15,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local previews, internal product records and review screenshots
+/.xado-*
+/.openai/
+/Malaysia-pack-review.md
+/XADO-product-review.md
+/archived-product-*.html.txt
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.tar.gz
