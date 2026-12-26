@@ -1,0 +1,41 @@
+
+/* Vehicle lookup */
+.lookup-modes,.lookup-links { display:flex; gap:24px }
+.lookup-modes { border-bottom:1px solid #c6cad1; margin:18px 0 22px }
+.lookup-modes button { font:700 18px Saira,sans-serif; color:#505866; min-height:50px; border-bottom:3px solid transparent }
+.lookup-modes [aria-pressed=true] { color:#090b0e; border-color:var(--action) }
+#vehicle-lookup { background:#fff; border:1px solid #dce0e6; border-radius:10px; overflow:hidden; box-shadow:0 8px 28px #0c203209 }
+.lookup-banner { padding:26px 3%; background:linear-gradient(90deg,#090d14 10%,#090d14e6 40%,#090d142b),url('track.jpg') center 55% / cover; color:white }
+.lookup-banner h3,#car-result h3 { font:800 italic clamp(26px,3vw,42px)/1.1 Saira,sans-serif; font-stretch:80%; text-transform:uppercase }
+.lookup-banner p { color:#edf0f6; margin-top:8px; max-width:49ch; line-height:1.45 }
+.lookup-fields { display:grid; grid-template-columns:1fr 1fr .85fr 1.55fr auto; align-items:end; gap:14px; padding:24px 3% 0 }
+.lookup-fields label { min-width:0; font:700 14px Saira,sans-serif }
+.lookup-fields select { display:block; width:100%; height:52px; margin-top:6px; padding:0 10px; border:1px solid #a3acb8; border-radius:5px; font:550 16px Saira,sans-serif; color:var(--ink); background:white; cursor:pointer }
+.lookup-fields select:disabled { color:#676f79; background:#f3f5f7; opacity:1; cursor:default; border-color:#dfe3e9 }
+.lookup-fields .btn { height:52px; min-height:52px; justify-content:center }
+.lookup-links { justify-content:space-between; padding:6px 3% 10px }
+.lookup-links button,.lookup-links a,#car-result a { font-size:15px; font-weight:650; min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:4px }
+.lookup-links a,#car-result a { color:#ae0615 }
+.lookup :focus-visible { outline:3px solid #1962b4; outline-offset:2px }
+#car-result { margin-top:20px; padding:20px 3%; background:white; border-left:4px solid var(--action); scroll-margin-top:calc(var(--bar) + 16px) }
+#car-result p:first-child { color:#ae0615; font-weight:700 }
+#car-result h3 { margin:8px 0; font-size:clamp(23px,2.5vw,34px) }
+#car-result p { max-width:78ch; line-height:1.55 }
+@media(max-width:1000px){
+  .lookup-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .lookup-fields .btn { grid-column:1/-1 }
+}
+@media(max-width:600px){
+  .lookup-banner { padding:23px 16px; background-image:linear-gradient(90deg,#080b10f7,#080b1099),url('track.jpg') }
+  .lookup-banner p { font-size:15px }
+  .lookup-fields { padding:16px 14px 0; gap:12px 9px }
+  .lookup-fields label:nth-child(n+3) { grid-column:1/-1 }
+  .lookup-fields select { padding:0 5px; height:48px }
+  .lookup-links { padding:4px 15px }
+  .lookup-modes { margin:10px 0 16px }
+  #car-result { padding:15px }
+}
+
+
+.lookup-banner small { display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; padding-left:10px; border-left:3px solid var(--red) }
+.oil-help[hidden] { display:none }
