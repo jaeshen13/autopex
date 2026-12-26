@@ -1,5 +1,8 @@
+import { ranges, profiles } from './vehicle-guide.js';
+
 // Coverage is limited to these engine and model-year ranges. Never infer a fit from displacement.
 const vehicles = [
+  ...ranges,
   {"make":"Perodua","model":"Myvi","from":2005,"to":2010,"engines":["1.0 EJ-VE","1.3 K3-VE"],"rule":"myvi","link":"https://eownersmanual.perodua.com.my/engine/uploads/3af544e337291dec192dfbf670183f19.pdf#page=173"},
   {"make":"Perodua","model":"Alza","from":2010,"to":2021,"engines":["1.5 3SZ-VE"],"rule":"plan","link":"https://www.perodua.com.my/after-sales/fleksi-bijak"},
   {"make":"Perodua","model":"Axia","from":2015,"to":2022,"engines":["1.0 petrol"],"rule":"plan","link":"https://www.perodua.com.my/after-sales/fleksi-bijak"},
@@ -29,12 +32,9 @@ const guide = {
   petrol: ['5W-30 · API SL or higher', 'For this Skyactiv-G engine, compare these 5W-30 oils with the petrol specification in your manual. Both list API SP. Check the label on your can.', [2,21]],
   diesel: ['5W-30 · ACEA C3', 'Mazda lists ACEA C3 for this Skyactiv-D diesel. Both oils below list C3 at 5W-30. Check that your handbook specifies this grade.', [2,21]],
   myvi: ['5W-30 · API SG or higher', 'The handbook includes 5W-30 in its temperature chart. Both oils below exceed the minimum API category. Check the temperature range for your car.', [2,21]],
-  plan: ['Check your handbook for 5W-30', 'Perodua’s Fleksi Bijak plan includes a 5W-30 API SM option for eligible cars aged four years and over. This is a service plan, not an engine approval. Only compare these oils if your handbook allows 5W-30 and API SP without additional requirements.', [2,21]],
-  chart: ['10W-30 · API SL or higher', 'Proton specifies 10W-30 or equivalent. We don’t stock that exact grade. The temperature chart also shows 10W-40. Confirm with Proton that this alternative is suitable for your car before choosing RED BOOST 10W-40.', [1]],
   gf: ['5W-30 · API SP · ILSAC GF-6A', 'Proton lists all three requirements for this 5W-30 option. Our current 5W-30 listings do not confirm GF-6A, so we can’t recommend a match. Ask us to check your handbook and the latest pack.', []],
   hybrid: ['0W-20 · API SM or higher, or ACEA A5/B5', 'Honda specifies 0W-20 for this hybrid. Our current Malaysian range does not include that grade. Do not substitute a thicker oil based on engine size.', []],
   city: ['Check the fuel economy specification', 'Honda lists 0W-16, 0W-20 and 5W-30 for petrol models. A 5W-30 label alone does not confirm the fuel economy requirements. Send us your handbook page to check the exact oil.', []],
-  toyota: ['Check your handbook for 5W-40', 'Toyota Malaysia lists a fully synthetic 5W-40 service option. Compare these oils only if your handbook allows 5W-40 and the service standard printed on the can. If your car requires 0W-20, neither is a match.', [3,22]]
 };
 
 const finder = document.querySelector('.lookup');
@@ -50,7 +50,10 @@ const whatsapp = help.href;
 const statusLine = document.querySelector('.grade-status');
 const hint = document.querySelector('.grade-hint');
 const check = document.querySelector('.spec-check');
-const compare = result.querySelector('button');
+const criteria = document.querySelector('#criteria');
+const spec = document.querySelector('#oil-spec');
+const feedback = document.querySelector('#oil-feedback');
+const references = document.querySelector('#oil-bulletin');
 const other = document.querySelector('#car-other');
 
 function options(field, label, list) {
@@ -59,14 +62,14 @@ function options(field, label, list) {
   field.disabled = !list.length;
 }
 function updateFields(changed) {
-  if (changed === make) options(model, 'Model', vehicles.filter(v => v.make === make.value).map(v => v.model));
+  if (changed === make) options(model, 'Model', vehicles.filter(v => v.make === make.value).map(v => v.model).sort());
   const range = vehicles.filter(v => v.make === make.value && v.model === model.value);
   if (changed !== year) options(year, 'Year', range.flatMap(v => Array.from({length:v.to-v.from+1}, (_,i) => v.from+i)).sort((a,b) => b-a));
   options(engine, 'Select engine', range.filter(v => year.value >= v.from && year.value <= v.to).flatMap(v => v.engines));
   clearResult();
 }
 function enquiry() {
-  const car = [year.value, make.value, model.value, engine.value].filter(Boolean).join(' ');
+  const car = [year.value, make.value, model.value, engine.value, spec.value].filter(Boolean).join(' ');
   help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, could you check the correct engine oil for my ' + (car || 'car') + '? ' + (engine.value ? 'I can send my handbook page.' : 'Vehicle details: '));
   other.href = help.href;
 }
@@ -82,6 +85,8 @@ function remember(car) {
 }
 function clearResult() {
   result.hidden = true;
+  spec.value = '';
+  spec.onchange = null;
   check.hidden = true;
   for (const oil of oils) oil.hidden = true;
   statusLine.textContent = 'Need help choosing?';
@@ -113,7 +118,10 @@ function switchMode(byGrade, grade) {
   url.hash = 'products';
   history.replaceState(null, '', url);
 }
-options(make, 'Make', vehicles.map(v => v.make));
+const makes = [...new Set(vehicles.map(v => v.make))].sort();
+const modelCount = new Set(vehicles.map(v => v.make + '/' + v.model)).size;
+finder.querySelector('.lookup-banner small').textContent = makes.length + ' makes · ' + modelCount + ' models';
+options(make, 'Make', makes);
 updateFields(make);
 for (const field of [make,model,year]) field.addEventListener('change', () => updateFields(field));
 engine.addEventListener('change', clearResult);
@@ -131,30 +139,39 @@ form.addEventListener('submit', event => {
     year.value >= v.from && year.value <= v.to && v.engines.includes(engine.value));
   if (!item) return clearResult();
   remember(true);
-  const [title, note, ids] = guide[item.rule];
+  const [title, note, choices = [], bulletin, automatic = []] = profiles[item.rule] || [];
+  const legacy = guide[item.rule];
   const [car, heading, description, source] = result.children;
   car.textContent = year.value + ' ' + item.make + ' ' + item.model + ' · ' + engine.value;
-  heading.textContent = title;
-  description.textContent = note;
+  heading.textContent = title || legacy[0];
+  description.textContent = note || legacy[1];
   source.href = item.link;
-  source.textContent = ['plan','toyota'].includes(item.rule) ? 'View service plan' : 'View owner’s manual';
-  const conditional = ['chart','plan','toyota'].includes(item.rule);
-  const displayOils = () => {
-    compare.hidden = true;
+  source.textContent = item.rule === 'ev' ? 'View EV information' :
+    ['plan','toyota','ford','cherySP','cheryC5'].includes(item.rule) ? 'View service information' :
+    item.make === 'Volkswagen' ? 'Volkswagen Malaysia oil service' :
+    item.make === 'Isuzu' || item.make === 'Mitsubishi' ? 'View maintenance schedule' :
+    'View manufacturer guide';
+  references.hidden = !bulletin;
+  if (bulletin) references.href = bulletin;
+  criteria.hidden = !choices.length;
+  options(spec, 'Choose the exact specification', choices.length ? [...choices.map(c => c[0]),'Other / not sure'] : []);
+  function display() {
+    const selected = choices.find(c => c[0] === spec.value);
+    const ids = choices.length ? (selected?.[1] || []) : (legacy?.[2] || automatic);
     for (const oil of oils) oil.hidden = !ids.some(id => oil.getAttribute('href') === 'product-' + id + '.html');
-    statusLine.textContent = conditional ? 'Grade only · confirm fit' : 'Compare specifications';
-  };
-  compare.hidden = !conditional;
-  compare.onclick = displayOils;
-  if (ids.length && !conditional) displayOils();
-  else {
-    for (const oil of oils) oil.hidden = true;
-    statusLine.textContent = 'No confirmed match';
+    const pending = choices.length && !spec.value;
+    statusLine.textContent = item.rule === 'ev' ? 'Electric vehicle' : pending ? 'Check handbook first' :
+      ids.length ? 'Compare listed oils' : 'No confirmed match';
+    feedback.textContent = pending ? 'Choose only a full oil-change specification allowed in Malaysia. Leave it blank if unsure.' :
+      ids.length ? 'These products list the selected specification. Confirm the exact can and any required manufacturer approval before use.' :
+      'We can’t confirm a matching oil. Ask Autopex to check your handbook page.';
+    enquiry();
   }
+  spec.onchange = display;
+  display();
   result.hidden = false;
   result.focus({preventScroll:true});
   result.scrollIntoView({block:'start'});
-  enquiry();
 });
 modes.forEach((button,i) => button.addEventListener('click', () => switchMode(i === 1)));
 for (const button of grades) button.addEventListener('click', () => switchMode(true,button.dataset.grade));
@@ -170,7 +187,7 @@ if (saved && !initial) {
       field.value = values[i];
       if (field !== engine) updateFields(field);
     });
-    if (engine.value) form.requestSubmit();
+    if (engine.value && location.hash === '#products') form.requestSubmit();
     else { make.value = ''; updateFields(make); }
   }
 }

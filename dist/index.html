@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="site.css">
   <script src="piston.js" defer></script>
   <script src="comparison.js" defer></script>
-  <link rel="stylesheet" href="finder.css">
+  <link rel="stylesheet" href="finder.css?v=16">
   <script src="motion.js?v=15" defer></script>
-  <script type="module" src="finder.js"></script>
+  <script type="module" src="finder.js?v=16"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -201,8 +201,9 @@
       </div>
       <form id="vehicle-lookup">
         <div class="lookup-banner">
+          <small></small>
           <h3>What do you drive?</h3>
-          <p>Choose your Malaysian model and engine to check the oil specification.</p>
+          <p>Select your model year and engine. Keep your handbook handy for the exact oil specification.</p>
         </div>
         <div class="lookup-fields">
           <label>Make<select required id="car-make"></select></label>
@@ -219,7 +220,12 @@
       <div id="car-result" tabindex="-1" hidden>
         <p></p><h3></h3><p></p>
         <a target="_blank" rel="noopener"></a>
-        <button type="button" class="btn" hidden>Compare oils by grade</button>
+        <a id="oil-bulletin" href="#" target="_blank" rel="noopener" hidden>MB sheet 223.2 (PDF)</a>
+        <div id="criteria" hidden>
+          <label for="oil-spec">What does your handbook allow?</label>
+          <select id="oil-spec"></select>
+          <p id="oil-feedback" role="status"></p>
+        </div>
       </div>
     </div>
     <p class="grade-hint">Choose the SAE grade in your handbook, then match the listed specifications to your engine.</p>
