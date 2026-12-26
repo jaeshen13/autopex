@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="site.css">
   <script src="piston.js" defer></script>
   <script src="comparison.js" defer></script>
-  <link rel="stylesheet" href="finder.css?v=16">
+  <link rel="stylesheet" href="finder.css?v=17">
   <script src="motion.js?v=15" defer></script>
-  <script type="module" src="finder.js?v=16"></script>
+  <script type="module" src="finder.js?v=17"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -203,7 +203,7 @@
         <div class="lookup-banner">
           <small></small>
           <h3>What do you drive?</h3>
-          <p>Select your model year and engine. Keep your handbook handy for the exact oil specification.</p>
+          <p>Choose your Malaysian model, year and engine for an instant result. For imports or modified engines, ask Autopex.</p>
         </div>
         <div class="lookup-fields">
           <label>Make<select required id="car-make"></select></label>
@@ -220,15 +220,9 @@
       <div id="car-result" tabindex="-1" hidden>
         <p></p><h3></h3><p></p>
         <a target="_blank" rel="noopener"></a>
-        <a id="oil-bulletin" href="#" target="_blank" rel="noopener" hidden>MB sheet 223.2 (PDF)</a>
-        <div id="criteria" hidden>
-          <label for="oil-spec">What does your handbook allow?</label>
-          <select id="oil-spec"></select>
-          <p id="oil-feedback" role="status"></p>
-        </div>
       </div>
     </div>
-    <p class="grade-hint">Choose the SAE grade in your handbook, then match the listed specifications to your engine.</p>
+    <p class="grade-hint">Browse by thickness grade. For a vehicle match, select By vehicle.</p>
     <div class="grade-options" role="group" aria-label="Filter engine oils by SAE grade" hidden>
       <button type="button" aria-pressed="true" data-grade="">All grades</button>
       <button type="button" aria-pressed="false" data-grade="5W-30">5W-30</button>
@@ -253,7 +247,7 @@
         <div class="pack"><img class="edition-can" src="black-5w30-4l.svg" alt="" width="480" height="700" loading="lazy"></div>
         <div class="oil-info">
           <h3><small>LX AMC Black Edition C23</small>5W-30</h3>
-          <p><strong>Fully synthetic · 4 L</strong><br>ACEA C2/C3 · See data sheet<br>Check API and VW on can</p>
+          <p><strong>Fully synthetic · 4 L</strong><br>API SP / SN Plus · ACEA C2/C3<br>See product data sheet</p>
           <div class="more">View details <svg class="icon right" aria-hidden="true"><use href="icons.svg#right"></use></svg></div>
         </div>
       </a>
@@ -291,8 +285,7 @@
       </a>
       <aside class="spec-check" hidden>
         <h3>Before you choose</h3>
-        <p>Match the service standard and manufacturer approvals in your handbook to the product details.</p>
-        <p>If a code is missing, send Autopex a photo of the handbook page along with your car’s model, year and engine size.</p>
+        <p>Two oils with the same grade can meet different engine requirements. Select By vehicle or ask Autopex to find a match.</p>
       </aside>
     </div>
   </div>
@@ -365,7 +358,7 @@
       </details>
       <details>
         <summary>How do I choose the right oil?</summary>
-        <p>Check your handbook for both the viscosity grade and the required specification. Two oils marked 5W-30 can meet different standards. Match the full specification code in your handbook to the one on the bottle.</p>
+        <p>Two oils marked 5W-30 can meet different standards. Use Find your oil to see which one suits your engine or ask Autopex for help.</p>
         <a class="more" href="#products">Find my oil <svg class="icon right" aria-hidden="true"><use href="icons.svg#right"></use></svg></a>
       </details>
     </div>

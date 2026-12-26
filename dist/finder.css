@@ -38,13 +38,4 @@
 
 
 .lookup-banner small { display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; padding-left:10px; border-left:3px solid var(--red) }
-
-#oil-bulletin { margin-left:20px }
-#criteria { border-top:1px solid #dde1e8; margin-top:8px; padding-top:16px }
-#criteria label { display:block; font-weight:700 }
-#oil-spec { display:block; width:min(100%,460px); margin:8px 0; padding:0 10px; height:50px; border-radius:5px; border:1px solid #84909f; background:#fff; color:var(--ink); font:550 16px Saira,sans-serif }
-#oil-feedback { color:#495362; font-size:15px }
-@media(max-width:560px) {
-  #oil-bulletin { display:flex; margin-left:0 }
-  #oil-spec { padding:0 3px; font-stretch:85% }
-}
+.oil-help[hidden] { display:none }
