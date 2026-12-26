@@ -1,6 +1,7 @@
 // Match only documented full oil-change grades. Profiles without product IDs cannot display oils.
 // Product evidence: https://xado.ua/masla/avtomobilnie-motornie-masla/synthetic-motornie-masla/sintetichna-oliva-xado-atomic-oil-5w-30-c3-pro-red-boost?option=16817 and the Black Edition C23 product data sheet.
 // Petrol API service categories: https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/motor%20oil%20guide%201020.pdf#page=4
+// RED BOOST 10W-40 SL/CF: https://xado.ua/masla/avtomobilnie-motornie-masla/polusynteticheskie-motornie-masla/napivsintetichna-oliva-xado-atomic-oil-10w-40-sl-cf-red-boost
 export const profiles = {
   pdSN: ["RED BOOST 5W-30 C3 Pro","Perodua prefers 0W-20 for fuel economy and allows 5W-30. This fully synthetic alternative carries API SP, which covers the API SN petrol requirement.",[2,21]],
   pdSG: ["RED BOOST 5W-30 C3 Pro","Perodua allows 5W-30 with API SG or higher. This fully synthetic oil meets the newer API SP petrol standard.",[2,21]],
@@ -10,9 +11,8 @@ export const profiles = {
   dpf: ["RED BOOST 5W-30 C3 Pro","For the 2.2 diesel with a particulate filter, Kia allows 5W-30 with ACEA C3. This oil meets both requirements.",[2,21]],
   noDPF: ["Different oil required","This diesel has no particulate filter. The oil standard differs from the filtered version. We have no confirmed match for this engine."],
   ev: ["No engine oil needed","This battery electric vehicle has no combustion engine."],
-  pd20: ["0W-20 outside our range","The service schedule lists 0W-20. We have no confirmed alternative in our Malaysian range."],
   gf: ["ILSAC rating needed","We haven’t confirmed the required ILSAC fuel economy rating on a matching XADO oil. Ask Autopex to check availability."],
-  chart: ["No confirmed match","Proton lists 10W-30 for this engine. Our 10W-40 is a different grade. Ask Autopex about suitable alternatives."],
+  chart: ["RED BOOST 10W-40","Proton lists 10W-30 as standard. Its temperature chart also allows 10W-40 in Malaysian conditions. This semi-synthetic alternative meets the API SL petrol requirement.",[1]],
   nissan20: ["0W-20 preferred","Nissan prefers 0W-20. We don’t stock that grade and haven’t confirmed an alternative that meets the required standards."],
   navara: ["Diesel specification needed","We haven’t confirmed a full oil change match for the YD25 diesel. Autopex can check the exact version for you."],
   cheryC5: ["ACEA C5 needed","We haven’t confirmed an oil meeting this specification in our Malaysian range."],
@@ -22,7 +22,10 @@ export const profiles = {
   equipment: ["Diesel equipment check","The emissions equipment can affect which oil is suitable. Ask Autopex to confirm your diesel version."],
   review: ["Let us check your engine","We haven’t confirmed a suitable oil for this Malaysian variant. Tap Ask Autopex to send your vehicle details for a check."],
   x50: ["No confirmed XADO match","Proton lists 5W-30 API SP with ILSAC GF-6A or fully synthetic 0W-20 API SN. Our 5W-30 C3 Pro does not list GF-6A. We don’t stock 0W-20."],
-  ranger: ["Ford diesel oil check","Ford specifies different oils by fuel sulphur level. Ask Autopex to check the Ford standard for your engine and market."]
+  ranger: ["Ford diesel oil check","Ford specifies different oils by fuel sulphur level. Ask Autopex to check the Ford standard for your engine and market."],
+  axiaE: ["RED BOOST 5W-30 C3 Pro","Perodua specifies 0W-20 in the service schedule. Its viscosity chart also allows 5W-30. This API SP alternative covers API SN for the 1KR-DE2. Use 0W-20 for scheduled servicing.",[2,21]],
+  c27: ["0W-20 required","Nissan lists 0W-20 with ILSAC GF-4 or GF-5. We don’t stock this grade."],
+  epower: ["0W-20 preferred","Nissan prefers 0W-20 for this e-POWER engine. We haven’t confirmed a stocked alternative with the required ILSAC rating."]
 };
 
 export const ranges = [
@@ -35,10 +38,10 @@ export const ranges = [
   {"make":"Perodua","model":"Myvi","from":2012,"to":2017,"engines":["1.3 petrol","1.5 petrol"],"rule":"review","link":"https://www.perodua.com.my/after-sales/fleksi-bijak"},
   {"make":"Perodua","model":"Myvi","from":2018,"to":2022,"engines":["1.3 petrol","1.5 petrol"],"rule":"pdSN","link":"https://eownersmanual.perodua.com.my/engine/uploads/396ae0410b747c103a7ec13a8afc314caf.pdf#page=313"},
   {"make":"Perodua","model":"Aruz","from":2019,"to":2022,"engines":["1.5 petrol"],"rule":"pdSN","link":"https://eownersmanual.perodua.com.my/engine/uploads/a8feb6b102e6262b8b154f1063154418f.pdf#page=306"},
-  {"make":"Proton","model":"Saga","from":2023,"to":2025,"engines":["1.3 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/3odczts3/saga_owners_manual_feb2023.pdf#page=165"},
+  {"make":"Proton","model":"Saga","from":2023,"to":2025,"engines":["1.3 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/3odczts3/saga_owners_manual_feb2023.pdf#page=146"},
   {"make":"Proton","model":"Saga","from":2026,"to":2026,"engines":["1.5 i-GT"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/bhfa0kk2/all-new-saga-owner-manual.pdf#page=157"},
-  {"make":"Proton","model":"Iriz","from":2022,"to":2025,"engines":["1.3 VVT","1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/3ypjx0wi/iriz-mc2_iriz_owners_manual_jan2024_compressed.pdf#page=185"},
-  {"make":"Proton","model":"Persona","from":2022,"to":2025,"engines":["1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/jm5agk40/persona-mc2_persona_owners_manual_jan2024_compressed.pdf#page=179"},
+  {"make":"Proton","model":"Iriz","from":2022,"to":2025,"engines":["1.3 VVT","1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/3ypjx0wi/iriz-mc2_iriz_owners_manual_jan2024_compressed.pdf#page=166"},
+  {"make":"Proton","model":"Persona","from":2022,"to":2025,"engines":["1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/jm5agk40/persona-mc2_persona_owners_manual_jan2024_compressed.pdf#page=162"},
   {"make":"Proton","model":"X50","from":2020,"to":2024,"engines":["1.5T MPI","1.5 TGDi"],"rule":"x50","link":"https://cms-assets.proton.com/proton-cms-blob/media/hqrpllb5/2020_x50_owners_manual.pdf#page=227"},
   {"make":"Proton","model":"X50","from":2025,"to":2026,"engines":["1.5 i-GT turbo"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/2tig05fw/all-new-proton-x50-owners-manual.pdf#page=191"},
   {"make":"Proton","model":"X70","from":2025,"to":2025,"engines":["1.5 TGDi"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/otwpdi5s/x70-mc2-owners-manual-aug2024_compressed.pdf#page=203"},
@@ -123,19 +126,19 @@ export const ranges = [
   {"make":"Nissan","model":"Kicks","from":2025,"to":2026,"engines":["1.2 e-POWER"],"rule":"nissan20","link":"https://nissan.com.my/wp-content/uploads/2024/11/Kicks-HP15-A_OM24E0HP15G0_TC_OM_P15.pdf#page=299"},
   {"make":"Nissan","model":"Navara","from":2016,"to":2026,"engines":["2.5 YD25DDTi diesel"],"rule":"navara","link":"https://nissan.com.my/wp-content/uploads/2026/08/New-Navara-26.5MY_OM.pdf#page=349"},
   {"make":"Nissan","model":"Serena","from":2014,"to":2017,"engines":["2.0 S-Hybrid C26"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
-  {"make":"Nissan","model":"Serena","from":2018,"to":2025,"engines":["2.0 S-Hybrid C27"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
-  {"make":"Nissan","model":"Serena","from":2026,"to":2026,"engines":["1.4 e-POWER C28"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
+  {"make":"Nissan","model":"Serena","from":2018,"to":2025,"engines":["2.0 S-Hybrid C27"],"rule":"c27","link":"https://www.nissan.com.my/wp-content/uploads/2025/02/TC-SERENA-Owners-Manual-R6.pdf#page=199"},
+  {"make":"Nissan","model":"Serena","from":2026,"to":2026,"engines":["1.4 e-POWER C28"],"rule":"epower","link":"https://www.nissan.com.my/wp-content/uploads/2026/04/TC-SERENA_e-Power-Owner-Manual.pdf#page=331"},
   {"make":"Nissan","model":"Sylphy","from":2009,"to":2013,"engines":["2.0 MR20DE"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
   {"make":"Nissan","model":"Sylphy","from":2014,"to":2018,"engines":["1.8 MRA8DE"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
   {"make":"Nissan","model":"Teana","from":2011,"to":2013,"engines":["2.0 MR20DE","2.5 V6"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
   {"make":"Nissan","model":"Teana","from":2015,"to":2018,"engines":["2.0 petrol","2.5 petrol"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
   {"make":"Nissan","model":"X-Trail","from":2015,"to":2023,"engines":["2.0 T32 petrol","2.5 T32 petrol"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
   {"make":"Nissan","model":"X-Trail","from":2019,"to":2022,"engines":["2.0 T32 hybrid"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
-  {"make":"Nissan","model":"X-Trail","from":2026,"to":2026,"engines":["1.5 e-POWER T33"],"rule":"review","link":"https://nissan.com.my/owners-manuals/"},
+  {"make":"Nissan","model":"X-Trail","from":2026,"to":2026,"engines":["1.5 e-POWER T33"],"rule":"epower","link":"https://www.nissan.com.my/wp-content/uploads/2026/08/Nissan-XTrail-eP-e40rce_OM.pdf#page=478"},
   {"make":"Perodua","model":"Myvi","from":2023,"to":2026,"engines":["1.3 1NR-VE","1.5 2NR-VE"],"rule":"pdSN","link":"https://eownersmanual.perodua.com.my/engine/uploads/6a155a5e14ab0e0e10110f10f2fadfd4f68.pdf#page=533"},
   {"make":"Perodua","model":"Alza","from":2023,"to":2026,"engines":["1.5 2NR-VE"],"rule":"review","link":"https://eownersmanual.perodua.com.my/"},
   {"make":"Perodua","model":"Axia","from":2023,"to":2026,"engines":["1.0 1KR-VE D-CVT"],"rule":"review","link":"https://eownersmanual.perodua.com.my/"},
-  {"make":"Perodua","model":"Axia","from":2023,"to":2025,"engines":["1.0 E manual 1KR-DE2"],"rule":"pd20","link":"https://eownersmanual.perodua.com.my/engine/uploads/28856e3545a28643d1b10a0dae64ec989.pdf#page=177"},
+  {"make":"Perodua","model":"Axia","from":2023,"to":2025,"engines":["1.0 E manual 1KR-DE2"],"rule":"axiaE","link":"https://eownersmanual.perodua.com.my/engine/uploads/28856e3545a28643d1b10a0dae64ec989.pdf#page=235"},
   {"make":"Perodua","model":"Ativa","from":2021,"to":2026,"engines":["1.0 1KR-VET turbo"],"rule":"review","link":"https://eownersmanual.perodua.com.my/"},
   {"make":"Perodua","model":"Bezza","from":2023,"to":2026,"engines":["1.0 1KR-VE","1.3 1NR-VE"],"rule":"pdSN","link":"https://eownersmanual.perodua.com.my/engine/uploads/5a2b6bc466771dbf73819d710cc4ddac7.pdf#page=282"},
   {"make":"Perodua","model":"Aruz","from":2023,"to":2025,"engines":["1.5 2NR-VE"],"rule":"pdSN","link":"https://eownersmanual.perodua.com.my/engine/uploads/a8feb6b102e6262b8b154f1063154418f.pdf#page=306"},
@@ -149,7 +152,7 @@ export const ranges = [
   {"make":"Proton","model":"Iriz","from":2015,"to":2021,"engines":["1.3 VVT","1.6 VVT"],"rule":"review","link":"https://www.proton.com/after-sales/owners-manual/"},
   {"make":"Proton","model":"Persona","from":2017,"to":2021,"engines":["1.6 VVT"],"rule":"review","link":"https://www.proton.com/after-sales/owners-manual/"},
   {"make":"Proton","model":"Exora","from":2012,"to":2021,"engines":["1.6 CFE turbo"],"rule":"review","link":"https://www.proton.com/after-sales/owners-manual/"},
-  {"make":"Proton","model":"Exora","from":2022,"to":2023,"engines":["1.6 CFE turbo"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/p1wdbrvn/exora-rc_exora_owners_manual_may2022_compressed.pdf#page=155"},
+  {"make":"Proton","model":"Exora","from":2022,"to":2023,"engines":["1.6 CFE turbo"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/p1wdbrvn/exora-rc_exora_owners_manual_may2022_compressed.pdf#page=140"},
   {"make":"Proton","model":"Prevé","from":2013,"to":2018,"engines":["1.6 CFE turbo","1.6 IAFM+"],"rule":"review","link":"https://www.proton.com/after-sales/owners-manual/"},
   {"make":"Proton","model":"Suprima S","from":2014,"to":2018,"engines":["1.6 CFE turbo"],"rule":"review","link":"https://www.proton.com/after-sales/owners-manual/"},
   {"make":"Proton","model":"e.MAS 5","from":2025,"to":2026,"engines":["Battery electric"],"rule":"ev","link":"https://emas.proton.com/wp-content/uploads/2025/10/Proton-e.MAS-5-OWNER-MANUAL-ENG-23102025.pdf#page=181"},

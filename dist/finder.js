@@ -1,4 +1,4 @@
-import { ranges as vehicles, profiles } from './vehicle-guide.js?v=18';
+import { ranges as vehicles, profiles } from './vehicle-guide.js?v=19';
 
 const finder = document.querySelector('.lookup');
 const form = finder.querySelector('form');
@@ -116,7 +116,7 @@ form.addEventListener('submit', event => {
     oil.hidden = rank < 0;
     oil.querySelector('.more').firstChild.textContent = rank === 0 ? 'View our pick ' : 'View alternative ';
   }
-  statusLine.textContent = item.rule === 'ev' ? 'Electric vehicle' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
+  statusLine.textContent = item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
   help.hidden = item.rule === 'ev';
   enquiry();
   result.hidden = false;
