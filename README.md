@@ -31,6 +31,7 @@ On Windows the Python launcher also works with `py -m http.server 8000 --bind 12
 ## Site guide
 
 - `index.html` contains the homepage, oil finder, technology section, videos and contact links.
+- `finder.js` holds the vehicle ranges, handbook links and product IDs used by the finder. `finder.css` styles the vehicle form. Confirm model years, engine codes, market and oil requirements against the linked sources before extending coverage. Service plans and alternative grades are comparison-only. Keep unconfirmed matches out of automatic results.
 - `products.html` contains 23 active catalogue cards. Keep product numbers stable. Pages 19 and 20 redirect old bookmarks to the catalogue.
 - `product-*.html` contains product details, enlarged photos and related links. Update corresponding cards and oil finder entries when changing a pack size.
 - `site.css` and `motion.js` control responsive layout, navigation, search, filters and media. The technology animation uses `comparison.js` and `piston.js`.

@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="site.css">
   <script src="piston.js" defer></script>
   <script src="comparison.js" defer></script>
-  <script src="motion.js" defer></script>
+  <link rel="stylesheet" href="finder.css">
+  <script src="motion.js?v=15" defer></script>
+  <script type="module" src="finder.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -191,6 +193,34 @@
         <h2 id="finder-title">Find your oil</h2>
       </div>
       <a class="more" href="products.html">View all products <svg class="icon right" aria-hidden="true"><use href="icons.svg#right"></use></svg></a>
+    </div>
+      <div class="lookup" hidden>
+      <div class="lookup-modes" role="group" aria-label="Search method">
+        <button type="button" aria-pressed="true">By vehicle</button>
+        <button type="button" aria-pressed="false">By oil grade</button>
+      </div>
+      <form id="vehicle-lookup">
+        <div class="lookup-banner">
+          <h3>What do you drive?</h3>
+          <p>Choose your Malaysian model and engine to check the oil specification.</p>
+        </div>
+        <div class="lookup-fields">
+          <label>Make<select required id="car-make"></select></label>
+          <label>Model<select required id="car-model"></select></label>
+          <label>Model year<select required id="car-year"></select></label>
+          <label>Engine<select required id="car-engine"></select></label>
+          <button class="btn">Find my oil <svg class="icon right" aria-hidden="true"><use href="icons.svg#right"></use></svg></button>
+        </div>
+        <div class="lookup-links">
+          <a id="car-other" target="_blank" rel="noopener">My car isn’t listed · WhatsApp</a>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+      <div id="car-result" tabindex="-1" hidden>
+        <p></p><h3></h3><p></p>
+        <a target="_blank" rel="noopener"></a>
+        <button type="button" class="btn" hidden>Compare oils by grade</button>
+      </div>
     </div>
     <p class="grade-hint">Choose the SAE grade in your handbook, then match the listed specifications to your engine.</p>
     <div class="grade-options" role="group" aria-label="Filter engine oils by SAE grade" hidden>

@@ -289,46 +289,6 @@ for (const link of document.querySelectorAll('[data-media]')) {
   });
 }
 
-const gradeOptions = document.querySelector('.grade-options');
-if (gradeOptions) {
-  const buttons = gradeOptions.querySelectorAll('button');
-  const oils = document.querySelectorAll('.oil-matches .oil');
-  const contact = document.querySelector('.oil-help');
-  const whatsApp = contact.href;
-
-  function selectGrade(grade) {
-    let matches = 0;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.grade === grade));
-    }
-    for (const oil of oils) {
-      oil.hidden = Boolean(grade) && oil.dataset.grade !== grade;
-      if (!oil.hidden) matches++;
-    }
-    document.querySelector('.grade-status').textContent = matches + (matches === 1 ? ' engine oil' : ' engine oils')
-      + (grade ? ' · ' + grade : '');
-    document.querySelector('.spec-check').hidden = matches !== 1;
-    const enquiry = 'Hi Autopex, could you help me check ' + (grade || 'the right grade')
-      + ' and oil specification for my car? Make, model, year and engine: ';
-    contact.href = whatsApp + '?text=' + encodeURIComponent(enquiry);
-  }
-
-  const url = new URL(location.href);
-  for (const button of buttons) {
-    const grade = button.dataset.grade;
-    button.addEventListener('click', () => {
-      selectGrade(grade);
-      const current = new URL(location.href);
-      if (grade) current.searchParams.set('grade', grade);
-      else current.searchParams.delete('grade');
-      current.hash = 'products';
-      history.replaceState(null, '', current);
-    });
-  }
-  selectGrade([...buttons].find(button => button.dataset.grade === url.searchParams.get('grade'))?.dataset.grade || '');
-  gradeOptions.hidden = false;
-}
-
 const grade = document.querySelector('#viscosity');
 if (grade) {
   const category = document.querySelector('#category');
