@@ -20,7 +20,9 @@ export const profiles = {
   vin: ["Match by chassis number","The oil specification can vary by build. Ask Autopex to identify the correct oil for your car. We may need your chassis number (VIN)."],
   approval: ["Manufacturer approval needed","The correct approval depends on the engine and service schedule. Autopex can check the required approval against our range."],
   equipment: ["Diesel equipment check","The emissions equipment can affect which oil is suitable. Ask Autopex to confirm your diesel version."],
-  review: ["Let us check your engine","We haven’t confirmed a suitable oil for this Malaysian variant. Tap Ask Autopex to send your vehicle details for a check."]
+  review: ["Let us check your engine","We haven’t confirmed a suitable oil for this Malaysian variant. Tap Ask Autopex to send your vehicle details for a check."],
+  x50: ["No confirmed XADO match","Proton lists 5W-30 API SP with ILSAC GF-6A or fully synthetic 0W-20 API SN. Our 5W-30 C3 Pro does not list GF-6A. We don’t stock 0W-20."],
+  ranger: ["Ford diesel oil check","Ford specifies different oils by fuel sulphur level. Ask Autopex to check the Ford standard for your engine and market."]
 };
 
 export const ranges = [
@@ -37,7 +39,7 @@ export const ranges = [
   {"make":"Proton","model":"Saga","from":2026,"to":2026,"engines":["1.5 i-GT"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/bhfa0kk2/all-new-saga-owner-manual.pdf#page=157"},
   {"make":"Proton","model":"Iriz","from":2022,"to":2025,"engines":["1.3 VVT","1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/3ypjx0wi/iriz-mc2_iriz_owners_manual_jan2024_compressed.pdf#page=185"},
   {"make":"Proton","model":"Persona","from":2022,"to":2025,"engines":["1.6 VVT"],"rule":"chart","link":"https://cms-assets.proton.com/proton-cms-blob/media/jm5agk40/persona-mc2_persona_owners_manual_jan2024_compressed.pdf#page=179"},
-  {"make":"Proton","model":"X50","from":2020,"to":2024,"engines":["1.5T MPI","1.5 TGDi"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/hqrpllb5/2020_x50_owners_manual.pdf#page=227"},
+  {"make":"Proton","model":"X50","from":2020,"to":2024,"engines":["1.5T MPI","1.5 TGDi"],"rule":"x50","link":"https://cms-assets.proton.com/proton-cms-blob/media/hqrpllb5/2020_x50_owners_manual.pdf#page=227"},
   {"make":"Proton","model":"X50","from":2025,"to":2026,"engines":["1.5 i-GT turbo"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/2tig05fw/all-new-proton-x50-owners-manual.pdf#page=191"},
   {"make":"Proton","model":"X70","from":2025,"to":2025,"engines":["1.5 TGDi"],"rule":"gf","link":"https://cms-assets.proton.com/proton-cms-blob/media/otwpdi5s/x70-mc2-owners-manual-aug2024_compressed.pdf#page=203"},
   {"make":"Honda","model":"City","from":2022,"to":2023,"engines":["1.5 i-VTEC petrol"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/CITY%202022-Current.pdf#page=365"},
@@ -220,9 +222,11 @@ export const ranges = [
   {"make":"Isuzu","model":"D-Max","from":2021,"to":2025,"engines":["3.0 diesel"],"rule":"equipment","link":"https://pickuptruck.isuzu.net.my/wp-content/uploads/2023/02/Service-Maintenance-Package-RG-updated-10-01-23.pdf#page=2"},
   {"make":"Isuzu","model":"D-Max","from":2021,"to":2025,"engines":["1.9 diesel"],"rule":"equipment","link":"https://pickuptruck.isuzu.net.my/wp-content/uploads/2023/04/Service-Maintenance-Package-D-Max-Standard-1.9L-4x4-MT.pdf#page=1"},
   {"make":"Mazda","model":"CX-8","from":2020,"to":2023,"engines":["2.2 Skyactiv-D diesel"],"rule":"diesel","link":"https://owners-manual.mazda.com/gen/en/cx-8/cx-8_8hh9eo19a.pdf#page=474"},
-  {"make":"Mazda","model":"CX-8","from":2020,"to":2023,"engines":["2.5 Skyactiv-G (non-turbo)"],"rule":"review","link":"https://owners-manual.mazda.com/gen/en/cx-8/cx-8_8ja2eo20a.pdf#page=523"},
-  {"make":"Mazda","model":"CX-3","from":2019,"to":2022,"engines":["2.0 Skyactiv-G"],"rule":"review","link":"https://owners-manual.mazda.com/gen/en/cx-3/cx-3_8gt4ee18f.pdf#page=567"},
-  {"make":"Ford","model":"Ranger","from":2016,"to":2021,"engines":["2.2 TDCi diesel","3.2 TDCi diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},
+  {"make":"Mazda","model":"CX-8","from":2020,"to":2023,"engines":["2.5 Skyactiv-G (non-turbo)"],"rule":"petrol","link":"https://owners-manual.mazda.com/gen/en/cx-8/cx-8_8ja2eo20a.pdf#page=489"},
+  {"make":"Mazda","model":"CX-3","from":2019,"to":2022,"engines":["2.0 Skyactiv-G"],"rule":"petrol","link":"https://owners-manual.mazda.com/gen/en/cx-3/cx-3_8gt4ee18f.pdf#page=567"},
+  {"make":"Ford","model":"Ranger","from":2016,"to":2017,"engines":["2.2 TDCi diesel","3.2 TDCi diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},
+  {"make":"Ford","model":"Ranger","from":2018,"to":2018,"engines":["2.2 TDCi diesel","3.2 TDCi diesel"],"rule":"ranger","link":"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/P375_Ranger_English_2018_TKD_OM_ASEAN_JB3B19A321CKA.v1.pdf#page=274"},
+  {"make":"Ford","model":"Ranger","from":2019,"to":2021,"engines":["2.2 TDCi diesel","3.2 TDCi diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},
   {"make":"Ford","model":"Ranger","from":2019,"to":2025,"engines":["2.0 Bi-Turbo diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},
   {"make":"Ford","model":"Ranger","from":2023,"to":2025,"engines":["2.0 single turbo diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},
   {"make":"Ford","model":"Everest","from":2023,"to":2025,"engines":["2.0 Bi-Turbo diesel"],"rule":"review","link":"https://www.sdacford.com.my/clients/asset_DEA018E2-F866-475F-A215-AF7863EB8289/contentms/img/221227%20-%20ESP/230307-ESP-Leaflet.pdf#page=2"},

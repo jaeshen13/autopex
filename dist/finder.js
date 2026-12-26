@@ -1,4 +1,4 @@
-import { ranges as vehicles, profiles } from './vehicle-guide.js?v=17';
+import { ranges as vehicles, profiles } from './vehicle-guide.js?v=18';
 
 const finder = document.querySelector('.lookup');
 const form = finder.querySelector('form');
