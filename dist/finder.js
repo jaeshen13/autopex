@@ -1,4 +1,4 @@
-import { ranges as vehicles, profiles } from './vehicle-guide.js?v=19';
+import { ranges as vehicles, profiles } from './vehicle-guide.js?v=20';
 
 const finder = document.querySelector('.lookup');
 const form = finder.querySelector('form');
@@ -104,21 +104,27 @@ form.addEventListener('submit', event => {
     year.value >= v.from && year.value <= v.to && v.engines.includes(engine.value));
   if (!item) return clearResult();
   remember(true);
-  const [title, note, ids = []] = profiles[item.rule] || profiles.review;
+  const [title, note, ids = [], international] = profiles[item.rule] || profiles.review;
   const [car, heading, description, source] = result.children;
   car.textContent = year.value + ' ' + item.make + ' ' + item.model + ' · ' + engine.value;
   heading.textContent = title;
   description.textContent = note;
   source.href = item.link;
-  source.textContent = ids.length ? 'View oil specifications in the manual' : 'Manufacturer information';
+  const details = result.querySelector('.formula-link');
+  details.hidden = !international;
+  if (international) details.href = international;
+  else details.removeAttribute('href');
+  result.querySelector('.availability').hidden = !international;
+  source.textContent = ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
   for (const oil of oils) {
     const rank = ids.findIndex(id => oil.getAttribute('href') === 'product-' + id + '.html');
     oil.hidden = rank < 0;
     oil.querySelector('.more').firstChild.textContent = rank === 0 ? 'View our pick ' : 'View alternative ';
   }
-  statusLine.textContent = item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
+  statusLine.textContent = international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
   help.hidden = item.rule === 'ev';
   enquiry();
+  if (international) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, the finder shows ' + title + ' outside your Malaysian range for my ' + car.textContent + '. Can you advise on local options?');
   result.hidden = false;
   result.focus({preventScroll:true});
   result.scrollIntoView({block:'start'});

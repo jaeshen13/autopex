@@ -39,3 +39,24 @@
 
 .lookup-banner small { display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; padding-left:10px; border-left:3px solid var(--red) }
 .oil-help[hidden] { display:none }
+
+#car-result [hidden] { display:none }
+#car-result .formula-link { margin-right:12px }
+#car-result a:first-of-type { margin-right:24px }
+#car-result .availability { padding:12px 16px; background:#f3f5f7; color:#273342; font-weight:600 }
+
+#products .lookup:has(#vehicle-lookup:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,30%);gap:20px}
+#products .lookup-modes,#products #car-result {grid-column:1/-1}
+#products .lookup:has(#vehicle-lookup:not([hidden])) .lookup-fields {grid-template-columns:1fr 1fr}
+#products .lookup-fields .btn {grid-column:1/-1}
+.rev-column {background:linear-gradient(135deg,#202833,#080b10 85%);border-radius:10px;padding:clamp(22px,2.2vw,38px);color:white;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.rev-column h3 {font:800 italic clamp(22px,2vw,34px)/1.1 Saira,sans-serif;letter-spacing:-.04em;border-top:3px solid #ed1628;padding-top:20px}
+.rev-column sup {font-size:.5em}
+.rev-column strong {font:700 21px/1.18 Saira,sans-serif}
+.rev-column p {color:#dae0e8;font-size:16px;line-height:1.5}
+.rev-column a {display:flex;align-items:center;justify-content:space-between;min-height:46px;color:white;border-top:1px solid #ffffff40;font-weight:700}
+.rev-column a span {font-size:24px;color:#ff4756}
+#vehicle-lookup[hidden] ~ .rev-column {display:none}
+@media(max-width:1050px){#products .lookup:has(#vehicle-lookup:not([hidden])) {display:flex;flex-direction:column;gap:12px}.rev-column{order:4}}
+@media(max-width:560px){#products .lookup:has(#vehicle-lookup:not([hidden])) .lookup-fields {grid-template-columns:minmax(0,1fr)}}
+#products .lookup[hidden]{display:none!important}

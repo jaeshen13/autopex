@@ -8,12 +8,12 @@
   <link rel="preload" href="vendor/saira-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="red-boost-studio.webp" as="image" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=21">
   <script src="piston.js" defer></script>
   <script src="comparison.js" defer></script>
-  <link rel="stylesheet" href="finder.css?v=17">
+  <link rel="stylesheet" href="finder.css?v=21">
   <script src="motion.js?v=15" defer></script>
-  <script type="module" src="finder.js?v=19"></script>
+  <script type="module" src="finder.js?v=20"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
     <a href="index.html" class="brand" aria-label="XADO Malaysia home">
       <img src="xado-logo.svg" alt="XADO" width="140" height="27"><span>Malaysia</span>
     </a>
+    <a class="rev-head" href="#red-boost" aria-label="REVITALIZANT® — See how it works"><strong>REVITALIZANT<sup>®</sup></strong><span>See how it works</span></a>
     <nav id="navigation" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <details class="dropdown">
@@ -39,9 +40,10 @@
         </div>
       </details>
       <a href="#products">Find your oil</a>
-      <a href="#red-boost">Technology</a>
+      <a href="#red-boost">REVITALIZANT®</a>
       <a href="#gallery">Gallery</a>
       <a href="#difference">About us</a>
+      <a href="#contact">Contact us</a>
       <a class="mobile-support" href="https://wa.me/60123233815" target="_blank" rel="noopener"><svg class="icon chat" aria-hidden="true"><use href="icons.svg#chat"></use></svg> WhatsApp Autopex <svg class="icon up" aria-hidden="true"><use href="icons.svg#up"></use></svg></a>
     </nav>
     <div class="tools">
@@ -217,9 +219,18 @@
           <button type="reset">Reset</button>
         </div>
       </form>
+      <aside class="rev-column" aria-labelledby="rev-name">
+        <h3 id="rev-name">REVITALIZANT<sup>®</sup></h3>
+        <strong>Protection beneath the oil film</strong>
+        <p>Oil helps the piston rings glide. When the oil film thins, tiny high spots on the metal can touch.</p>
+        <p>At these contact points, REVITALIZANT® in XADO RED BOOST helps form a metal-ceramic layer. It smooths small worn areas and helps protect the surface from further wear.</p>
+        <a href="#red-boost">See how it works <span aria-hidden="true">↗</span></a>
+      </aside>
       <div id="car-result" tabindex="-1" hidden>
         <p></p><h3></h3><p></p>
         <a target="_blank" rel="noopener"></a>
+        <a class="formula-link" target="_blank" rel="noopener" hidden>View XADO specifications</a>
+        <p class="availability" hidden>Outside our Malaysian range. Ask Autopex about local options.</p>
       </div>
     </div>
     <p class="grade-hint">Browse by thickness grade. For a vehicle match, select By vehicle.</p>
@@ -294,13 +305,13 @@
   <div class="tech-story">
     <div class="tech-copy">
       <div class="eyebrow"><span><b class="wordmark">XADO</b> technology</span></div>
-      <h2 id="technology-title">Why choose<br><em>RED BOOST?</em></h2>
-      <p>RED BOOST helps protect your engine in two ways. It helps reduce wear where metal parts rub together and guards against corrosion caused by acids.</p>
+      <h2 id="technology-title">How does<br><em>REVITALIZANT®</em><br>work?</h2>
+      <p>As oil circulates, it carries REVITALIZANT® to the places where moving engine parts rub together.</p>
       <div class="formula">
         <h3>Protection against wear</h3>
         <p>A thin film of oil helps piston rings glide along the cylinder wall. Where the metal surfaces touch, <strong>REVITALIZANT®</strong> helps form a metal-ceramic coating that smooths tiny worn areas. Look for the <strong class="layer-cue">blue layer</strong> beneath the gold oil film in the animation.</p>
-        <h3>Protection against corrosion</h3>
-        <p>Burning fuel can produce acids that damage metal. Engine oil neutralises these acids. <strong>TBN BOOST</strong> helps maintain that protection between oil changes.</p>
+        <h3>Where the layer forms</h3>
+        <p>The layer forms at points of friction. It helps protect the metal against further wear while the oil continues to lubricate the moving parts.</p>
       </div>
       <a class="btn" href="#products">Find my oil <svg class="icon right" aria-hidden="true"><use href="icons.svg#right"></use></svg></a>
     </div>
