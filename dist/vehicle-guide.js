@@ -4,6 +4,9 @@
 // RED BOOST 10W-40 SL/CF: https://xado.ua/masla/avtomobilnie-motornie-masla/polusynteticheskie-motornie-masla/napivsintetichna-oliva-xado-atomic-oil-10w-40-sl-cf-red-boost
 // Fourth profile field links to an international formula outside the Autopex range.
 export const profiles = {
+  crvCap: ["Check the oil cap marking","Honda lists different oils depending on the exhaust filter. Look at the original engine oil filler cap without removing it. If the cap has been replaced or you’re unsure, ask Autopex."],
+  crvC2: ["LX AMC Black Edition 5W-30 C23","For petrol CR-Vs with a gasoline particulate filter and the original ACEA C2 cap, Honda allows 5W-30 ACEA C2. Black Edition C23 lists ACEA C2/C3. This match applies only to that version.",[21]],
+  crvUnknown: ["Confirm your engine version","We can’t confirm the C2 oil for this version. Ask Autopex to check the engine and filter before choosing an oil."],
   pdSN: ["RED BOOST 5W-30 C3 Pro","Perodua prefers 0W-20 for fuel economy and allows 5W-30. This fully synthetic alternative carries API SP, which covers the API SN petrol requirement.",[2,21]],
   pdSG: ["RED BOOST 5W-30 C3 Pro","Perodua allows 5W-30 with API SG or higher. This fully synthetic oil meets the newer API SP petrol standard.",[2,21]],
   pdSJ: ["RED BOOST 5W-30 C3 Pro","Perodua allows 5W-30 with API SJ or higher. This fully synthetic oil meets the newer API SP petrol standard.",[2,21]],
@@ -13,7 +16,7 @@ export const profiles = {
   noDPF: ["Different oil required","This diesel has no particulate filter. The oil standard differs from the filtered version. We have no confirmed match for this engine."],
   ev: ["No engine oil needed","This battery electric vehicle has no combustion engine."],
   chart: ["RED BOOST 10W-40","Proton lists 10W-30 as standard. Its temperature chart also allows 10W-40 in Malaysian conditions. This semi-synthetic alternative meets the API SL petrol requirement.",[1]],
-  navara: ["Diesel specification needed","We haven’t confirmed a full oil change match for the YD25 diesel. Autopex can check the exact version for you."],
+  navara: ["Diesel specification needed","Nissan lists specific diesel standards for replacement oils. We have no confirmed equivalent for the YD25. An API CF label alone does not establish CF-4 compatibility."],
   cheryC5: ["ACEA C5 needed","We haven’t confirmed an oil meeting this specification in our Malaysian range."],
   honda: ["Honda specification check","We haven’t confirmed an oil that meets all of Honda’s requirements for this version. Send your selection to Autopex for a check."],
   vin: ["Match by chassis number","The oil specification can vary by build. Ask Autopex to identify the correct oil for your car. We may need your chassis number (VIN)."],
@@ -181,9 +184,9 @@ export const ranges = [
   {"make":"Honda","model":"Civic","from":2023,"to":2024,"engines":["2.0 e:HEV hybrid"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/civic-fe4-210923.pdf#page=492"},
   {"make":"Honda","model":"Civic","from":2025,"to":2025,"engines":["2.0 e:HEV hybrid"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/civic-hev-2025.pdf#page=608"},
   {"make":"Honda","model":"Civic","from":2026,"to":2026,"engines":["2.0 e:HEV hybrid"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/42T54T420_HEV_web.pdf#page=620"},
-  {"make":"Honda","model":"CR-V","from":2017,"to":2022,"engines":["1.5 VTEC turbo","2.0 i-VTEC"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/CR-V%202017-Current.pdf#page=574"},
-  {"make":"Honda","model":"CR-V","from":2024,"to":2025,"engines":["1.5 VTEC turbo"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/423A0T040_CR-V_Pet.pdf#page=751"},
-  {"make":"Honda","model":"CR-V","from":2026,"to":2026,"engines":["1.5 VTEC turbo"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/423A0T200%20CRV%201.5T%20PET%20OWNERS%20MANUAL.pdf#page=834"},
+  {"make":"Honda","model":"CR-V","from":2017,"to":2022,"engines":["1.5 VTEC turbo","2.0 i-VTEC"],"rule":"crvCap","link":"https://www.honda.com.my/asset/pdf/CR-V%202017-Current.pdf#page=574"},
+  {"make":"Honda","model":"CR-V","from":2024,"to":2025,"engines":["1.5 VTEC turbo"],"rule":"crvCap","link":"https://www.honda.com.my/asset/pdf/423A0T040_CR-V_Pet.pdf#page=752"},
+  {"make":"Honda","model":"CR-V","from":2026,"to":2026,"engines":["1.5 VTEC turbo"],"rule":"crvCap","link":"https://www.honda.com.my/asset/pdf/423A0T200%20CRV%201.5T%20PET%20OWNERS%20MANUAL.pdf#page=834"},
   {"make":"Honda","model":"CR-V","from":2024,"to":2025,"engines":["2.0 e:HEV hybrid"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/423D4T030_CR-V_HEV.pdf#page=596"},
   {"make":"Honda","model":"CR-V","from":2026,"to":2026,"engines":["2.0 e:HEV hybrid"],"rule":"honda","link":"https://www.honda.com.my/asset/pdf/423D4T200%20CRV%202.0%20HEV%20OWNERS%20MANUAL.pdf#page=748"},
   {"make":"Honda","model":"HR-V","from":2015,"to":2017,"engines":["1.8 i-VTEC"],"rule":"review","link":"https://www.honda.com.my/manuals"},

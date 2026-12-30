@@ -92,3 +92,6 @@
 #fit-product img{width:96px;height:96px;object-fit:contain;background:white;border-radius:3px}
 #car-result #fit-product:hover{background:#ad0617}
 @media(max-width:560px){#fit-product img{width:76px;height:76px}}
+
+#cap-check:not([hidden]){display:grid;gap:8px;font-weight:700;margin:12px 0}
+#cap-mark{min-width:0;width:min(100%,410px);font:550 16px Saira,sans-serif;background:white;color:#10151c;border:1px solid #85919e;border-radius:5px;height:50px;padding:0 8px}

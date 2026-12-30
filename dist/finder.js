@@ -1,4 +1,4 @@
-import { ranges as vehicles, profiles } from './vehicle-guide.js?v=20';
+import { ranges as vehicles, profiles } from './vehicle-guide.js?v=28';
 
 const finder = document.querySelector('.lookup');
 const form = finder.querySelector('form');
@@ -23,13 +23,16 @@ function options(field, label, list) {
 const supported = row => profiles[row.rule]?.[2]?.length > 0;
 const localModels = new Set(vehicles.filter(supported).map(row => row.make + '/' + row.model));
 const coverage = document.querySelector('#fit-coverage');
+const cap = document.querySelector('#cap-mark');
+cap.addEventListener('change', () => form.requestSubmit());
 function level(rows) {
+  if (rows.some(row => row.rule === 'crvCap')) return 4;
   if (rows.some(supported)) return 0;
   if (rows.some(row => profiles[row.rule]?.[3])) return 1;
   return rows.every(row => row.rule === 'ev') ? 3 : 2;
 }
 function grouped(field, placeholder, values, lookup) {
-  const groups = ['Malaysian oils · selected variants', 'International oils only', 'Autopex check needed', 'Electric vehicles'].map(label => {
+  const groups = ['Malaysian oils · selected variants', 'International oils only', 'Autopex check needed', 'Electric vehicles', 'Oil cap check available'].map(label => {
     const group = document.createElement('optgroup');
     group.label = label;
     return group;
@@ -53,7 +56,7 @@ function updateFields(changed) {
     [ 'Malaysian range · ' + names.join(' or ') + '. Confirm your exact vehicle below.',
       'International range only. We have no confirmed Malaysian oil for this selection.',
       'No automatic match here. Choose your vehicle to send Autopex a prefilled request.',
-      'Battery electric · No engine oil required.' ][level(rows)];
+      'Battery electric · No engine oil required.', 'Selected petrol CR-Vs have a local match after an oil cap check. Choose your exact version.' ][level(rows)];
   clearResult();
 }
 function enquiry() {
@@ -72,6 +75,8 @@ function remember(car) {
   history.replaceState(null, '', url);
 }
 function clearResult() {
+  cap.value = "";
+  cap.parentElement.hidden = true;
   result.hidden = true;
   help.hidden = false;
   for (const oil of oils) oil.querySelector('.more').firstChild.textContent = 'View details ';
@@ -134,7 +139,10 @@ form.addEventListener('submit', event => {
     year.value >= v.from && year.value <= v.to && v.engines.includes(engine.value));
   if (!item) return clearResult();
   remember(true);
-  const [title, note, ids = [], international] = profiles[item.rule] || profiles.review;
+  const needsCap = item.rule === 'crvCap';
+  cap.parentElement.hidden = !needsCap;
+  const rule = !needsCap || !cap.value ? item.rule : cap.value === 'c2' ? 'crvC2' : 'crvUnknown';
+  const [title, note, ids = [], international] = profiles[rule] || profiles.review;
   const [car, heading, description, source] = result.children;
   car.textContent = year.value + ' ' + item.make + ' ' + item.model + ' · ' + engine.value;
   heading.textContent = ids.length ? 'XADO ' + title : title;
@@ -154,19 +162,19 @@ form.addEventListener('submit', event => {
   if (international) details.href = international;
   else details.removeAttribute('href');
   result.querySelector('.availability').hidden = !international;
-  source.textContent = ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
+  source.textContent = needsCap || ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
   for (const oil of oils) {
     const rank = ids.findIndex(id => oil.getAttribute('href') === 'product-' + id + '.html');
     oil.hidden = rank < 0;
     oil.querySelector('.more').firstChild.textContent = rank === 0 ? 'View our pick ' : 'View alternative ';
   }
-  statusLine.textContent = international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
+  statusLine.textContent = rule === 'crvCap' ? 'Oil cap check needed' : rule === 'crvC2' ? 'Match for ACEA C2 cap' : international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
   help.hidden = item.rule === 'ev';
   enquiry();
-  if (ids.length) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, can I get a price for ' + title + ' for my ' + car.textContent + '?');
+  if (ids.length) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, can I get a price for ' + title + ' for my ' + car.textContent + (rule === 'crvC2' ? ' with original ACEA C2 cap and GPF' : '') + '?');
   if (international) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, the finder shows ' + title + ' outside your Malaysian range for my ' + car.textContent + '. Can you advise on local options?');
   result.hidden = false;
-  result.focus({preventScroll:true});
+  if (document.activeElement !== cap) result.focus({preventScroll:true});
   result.scrollIntoView({block:'start'});
 });
 modes.forEach((button,i) => button.addEventListener('click', () => switchMode(i === 1)));
