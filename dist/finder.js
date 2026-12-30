@@ -20,11 +20,40 @@ function options(field, label, list) {
   for (const value of new Set(list)) field.add(new Option(value, value));
   field.disabled = !list.length;
 }
+const supported = row => profiles[row.rule]?.[2]?.length > 0;
+const localModels = new Set(vehicles.filter(supported).map(row => row.make + '/' + row.model));
+const coverage = document.querySelector('#fit-coverage');
+function level(rows) {
+  if (rows.some(supported)) return 0;
+  if (rows.some(row => profiles[row.rule]?.[3])) return 1;
+  return rows.every(row => row.rule === 'ev') ? 3 : 2;
+}
+function grouped(field, placeholder, values, lookup) {
+  const groups = ['Malaysian oils · selected variants', 'International oils only', 'Autopex check needed', 'Electric vehicles'].map(label => {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    return group;
+  });
+  field.replaceChildren(new Option(placeholder, ''));
+  for (const value of new Set(values)) groups[level(lookup(value))].append(new Option(value, value));
+  for (const group of groups) if (group.children.length) field.append(group);
+  field.disabled = !values.length;
+}
 function updateFields(changed) {
-  if (changed === make) options(model, 'Model', vehicles.filter(v => v.make === make.value).map(v => v.model).sort());
-  const range = vehicles.filter(v => v.make === make.value && v.model === model.value);
-  if (changed !== year) options(year, 'Year', range.flatMap(v => Array.from({length:v.to-v.from+1}, (_,i) => v.from+i)).sort((a,b) => b-a));
-  options(engine, 'Select engine', range.filter(v => year.value >= v.from && year.value <= v.to).flatMap(v => v.engines));
+  const brand = vehicles.filter(v => v.make === make.value);
+  if (changed === make) grouped(model, 'Model', brand.map(v => v.model).sort(), value => brand.filter(v => v.model === value));
+  const range = brand.filter(v => v.model === model.value);
+  if (changed !== year) grouped(year, 'Year', range.flatMap(v => Array.from({length:v.to-v.from+1}, (_,i) => v.from+i)).sort((a,b) => b-a), value => range.filter(v => value >= v.from && value <= v.to));
+  const variants = range.filter(v => year.value >= v.from && year.value <= v.to);
+  grouped(engine, 'Select engine', variants.flatMap(v => v.engines), value => variants.filter(v => v.engines.includes(value)));
+  const rows = year.value ? variants : model.value ? range : brand;
+  const matched = rows.filter(supported);
+  const names = [...new Set(matched.map(v => profiles[v.rule][0]))];
+  coverage.textContent = !make.value ? 'Local oil matches for selected Kia, Mazda, Perodua and Proton models.' :
+    [ 'Malaysian range · ' + names.join(' or ') + '. Confirm your exact vehicle below.',
+      'International range only. We have no confirmed Malaysian oil for this selection.',
+      'No automatic match here. Choose your vehicle to send Autopex a prefilled request.',
+      'Battery electric · No engine oil required.' ][level(rows)];
   clearResult();
 }
 function enquiry() {
@@ -82,14 +111,15 @@ function switchMode(byGrade, grade) {
 }
 const makes = [...new Set(vehicles.map(v => v.make))].sort();
 const modelCount = new Set(vehicles.map(v => v.make + '/' + v.model)).size;
-finder.querySelector('.lookup-banner small').textContent = makes.length + ' makes · ' + modelCount + ' models';
-options(make, 'Make', makes);
+finder.querySelector('.lookup-banner small').textContent = localModels.size + ' models with local matches · ' + modelCount + ' listed';
+grouped(make, 'Make', makes, value => vehicles.filter(v => v.make === value));
 updateFields(make);
 for (const field of [make,model,year]) field.addEventListener('change', () => updateFields(field));
 engine.addEventListener('change', clearResult);
 form.addEventListener('change', event => {
   remember(false);
-  if (event.target === engine && engine.value) form.requestSubmit();
+  if (event.target === year && engine.options.length === 2) engine.selectedIndex = 1;
+  if ((event.target === engine || event.target === year) && engine.value) form.requestSubmit();
 });
 form.addEventListener('reset', event => {
   event.preventDefault();
@@ -107,7 +137,16 @@ form.addEventListener('submit', event => {
   const [title, note, ids = [], international] = profiles[item.rule] || profiles.review;
   const [car, heading, description, source] = result.children;
   car.textContent = year.value + ' ' + item.make + ' ' + item.model + ' · ' + engine.value;
-  heading.textContent = title;
+  heading.textContent = ids.length ? 'XADO ' + title : title;
+  coverage.textContent = ids.length ? 'Malaysian range · ' + title : international ? 'International range only' : title;
+  const primary = result.querySelector('#fit-product');
+  primary.hidden = !ids.length;
+  if (ids.length) {
+    const card = [...oils].find(oil => oil.getAttribute('href') === 'product-' + ids[0] + '.html');
+    primary.href = card.href;
+    primary.querySelector('img').src = card.querySelector('img').src;
+    primary.querySelector('span').textContent = 'View ' + title + ' →';
+  }
   description.textContent = note;
   source.href = item.link;
   const details = result.querySelector('.formula-link');
@@ -124,6 +163,7 @@ form.addEventListener('submit', event => {
   statusLine.textContent = international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
   help.hidden = item.rule === 'ev';
   enquiry();
+  if (ids.length) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, can I get a price for ' + title + ' for my ' + car.textContent + '?');
   if (international) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, the finder shows ' + title + ' outside your Malaysian range for my ' + car.textContent + '. Can you advise on local options?');
   result.hidden = false;
   result.focus({preventScroll:true});
@@ -151,8 +191,8 @@ if (saved && !initial) {
 const quick = document.querySelector('.quick-oil');
 if (quick) {
   const pick = quick.querySelector('select');
-  options(pick, 'Select car make', makes);
-  quick.querySelector('b').textContent = modelCount + ' models';
+  grouped(pick, 'Select car make', makes, value => vehicles.filter(v => v.make === value));
+  quick.querySelector('b').textContent = localModels.size + ' models';
   quick.hidden = false;
   pick.addEventListener('change', () => {
     if (!pick.value) return;

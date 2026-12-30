@@ -86,3 +86,9 @@
 }
 @media(max-width:370px){.quick-pick{font-size:13px;padding-left:7px;gap:5px}.quick-title span{font-size:11px}.quick-title strong{font-size:4.65vw}.quick-pick span{white-space:nowrap}}
 #vehicle-lookup{scroll-margin-top:calc(var(--bar) + 14px)}
+
+#fit-coverage{padding:14px 3%;font-weight:600;color:#222936;background:#f1f4f7;line-height:1.45}
+#car-result #fit-product:not([hidden]){display:flex;width:fit-content;gap:16px;align-items:center;color:white;background:#11161e;padding:10px 20px 10px 10px;text-decoration:none;border-radius:5px;font-size:17px;margin-top:8px}
+#fit-product img{width:96px;height:96px;object-fit:contain;background:white;border-radius:3px}
+#car-result #fit-product:hover{background:#ad0617}
+@media(max-width:560px){#fit-product img{width:76px;height:76px}}

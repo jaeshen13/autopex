@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="site.css?v=22">
   <script src="piston.js" defer></script>
   <script src="comparison.js" defer></script>
-  <link rel="stylesheet" href="finder.css?v=26">
+  <link rel="stylesheet" href="finder.css?v=27">
   <script src="motion.js?v=15" defer></script>
-  <script type="module" src="finder.js?v=25"></script>
+  <script type="module" src="finder.js?v=27"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@
 <div class="quick-oil" hidden>
   <div class="wrap">
 
-    <a class="quick-title" href="#products"><strong>Find the right <em>oil</em></strong><span><b></b> · Malaysia</span></a>
+    <a class="quick-title" href="#products"><strong>Find the right <em>oil</em></strong><span><b></b> · Local range</span></a>
     <label class="quick-pick"><span>Select car make</span><svg class="icon down" aria-hidden="true"><use href="icons.svg#down"></use></svg><select aria-label="Select car make to find the right oil"></select></label>
   </div>
 </div>
@@ -211,8 +211,9 @@
         <div class="lookup-banner">
           <small></small>
           <h3>What do you drive?</h3>
-          <p>Choose your Malaysian model, year and engine for an instant result. For imports or modified engines, ask Autopex.</p>
+          <p>Select your Malaysian vehicle. For imports or modified engines, ask Autopex.</p>
         </div>
+        <p id="fit-coverage" role="status"></p>
         <div class="lookup-fields">
           <label>Make<select required id="car-make"></select></label>
           <label>Model<select required id="car-model"></select></label>
@@ -235,6 +236,7 @@
       <div id="car-result" tabindex="-1" hidden>
         <p></p><h3></h3><p></p>
         <a target="_blank" rel="noopener"></a>
+        <a id="fit-product" hidden><img width="140" height="140" alt=""><span>View recommended oil →</span></a>
         <a class="formula-link" target="_blank" rel="noopener" hidden>View XADO specifications</a>
         <p class="availability" hidden>Outside our Malaysian range. Ask Autopex about local options.</p>
       </div>
