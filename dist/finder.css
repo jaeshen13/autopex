@@ -95,11 +95,5 @@
 
 #cap-check:not([hidden]){display:grid;gap:8px;font-weight:700;margin:12px 0}
 #cap-mark{min-width:0;width:min(100%,410px);font:550 16px Saira,sans-serif;background:white;color:#10151c;border:1px solid #85919e;border-radius:5px;height:50px;padding:0 8px}
-
-#oil-comparison{padding:18px;background:#f2f4f7;color:#111827;border-radius:6px;margin-top:8px}
-#oil-comparison strong{font-size:15px;color:#99101e}
-#oil-comparison dl{margin:12px 0}
-#oil-comparison dt{border-top:1px solid #ced4de;padding-top:12px;font-weight:650}
-#oil-comparison dd{margin:2px 0 12px;font:750 20px/1.25 Saira,sans-serif}
-#oil-comparison p{font-size:15px;color:#404957}
-#car-result #oil-comparison a{background:#aa0016;color:white;padding:10px 16px;margin-top:12px;text-decoration:none;border-radius:4px}
+#car-result #fit-product img{padding:4px}
+#car-result #fit-product span{overflow-wrap:anywhere}

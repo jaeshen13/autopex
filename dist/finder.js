@@ -25,50 +25,6 @@ const localModels = new Set(vehicles.filter(supported).map(row => row.make + '/'
 const coverage = document.querySelector('#fit-coverage');
 const cap = document.querySelector('#cap-mark');
 cap.addEventListener('change', () => form.requestSubmit());
-// Product specifications are not vehicle approvals. Keep comparison rows separate
-// from the vehicle profiles and never use them to populate confirmed product cards.
-const comparison = document.querySelector('#oil-comparison');
-const specList = comparison.querySelector('dl');
-const confirmLink = comparison.querySelector('a');
-function compareSpecs(item, rule, car) {
-  comparison.hidden = true;
-  specList.replaceChildren();
-  const petrol = ['5W-30 · API SP petrol', 'RED BOOST 5W-30 C3 Pro'];
-  const c2 = ['5W-30 · ACEA C2', 'LX AMC Black Edition 5W-30 C23'];
-  const c3 = ['5W-30 · ACEA C3', 'RED BOOST 5W-30 C3 Pro'];
-  const vw = [['5W-40 · VW 502 00', 'RED BOOST 5W-40 C3']];
-  const byMake = {
-    BMW: [['5W-30 · BMW Longlife-04', 'RED BOOST 5W-30 C3 Pro or LX AMC Black Edition 5W-30 C23']],
-    'Mercedes-Benz': [['5W-30 · MB 229.51 or 229.52', 'RED BOOST 5W-30 C3 Pro'], ['5W-40 · MB 229.31', 'LX AMC Black Edition 5W-40']],
-    Audi: vw, Volkswagen: vw
-  };
-  let rows = byMake[item.make];
-  let advice = 'Confirm the complete full-service oil requirement before buying. Grade alone cannot establish compatibility.';
-  if (item.make === 'BMW') advice = 'Ask Autopex to check the BMW requirement for your build and market. Longlife-01, Longlife-01 FE and Longlife-04 are different specifications.';
-  if (item.make === 'Mercedes-Benz') advice = 'Ask Autopex to confirm the required MB approval and whether the exact oil is approved for your engine.';
-  if (rows === vw) advice = 'Ask Autopex to verify the VW code for your engine and service interval. VW 502 00 cannot be assumed for a vehicle requiring VW 504 00 or 508 00.';
-  if (rule === 'equipment') {
-    rows = [c2,c3];
-    advice = 'Diesel oil requirements depend on the exhaust filter and engine. If a specific diesel rating or manufacturer approval is required, confirm it first.';
-  }
-  if (rule === 'review' && item.make !== 'Honda' && !/hybrid|e:HEV|diesel/i.test(engine.value)) {
-    rows = [petrol, ['10W-40 · API SL petrol', 'RED BOOST 10W-40 SL/CF']];
-    advice = 'These examples cover petrol engines with an API-only requirement. If your car needs ILSAC, Resource Conserving or a specific manufacturer approval, ask Autopex to verify it first.';
-  }
-  if (!rows) return false;
-  for (const [spec, oil] of rows) {
-    const dt = document.createElement('dt');
-    const dd = document.createElement('dd');
-    dt.textContent = 'Only if your car allows ' + spec;
-    dd.textContent = 'XADO ' + oil;
-    specList.append(dt, dd);
-  }
-  comparison.querySelector('p').textContent = advice;
-  confirmLink.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, please confirm the full oil-change grade, required approvals and suitable Malaysian XADO product for my ' + car + '.');
-  comparison.hidden = false;
-  return true;
-}
-
 function level(rows) {
   if (rows.length && rows.every(row => row.rule === 'hondaService' || row.rule === 'honda' && row.engines.every(e => e.includes('e:HEV')))) return 5;
   if (rows.some(row => row.rule === 'crvCap')) return 4;
@@ -77,7 +33,7 @@ function level(rows) {
   return rows.every(row => row.rule === 'ev') ? 3 : 2;
 }
 function grouped(field, placeholder, values, lookup) {
-  const groups = ['Malaysian oils · selected variants', 'International oils only', 'Specification check', 'Electric vehicles', 'Oil cap check available', '0W-20 · Grade guidance'].map(label => {
+  const groups = ['Malaysian oils · selected variants', 'International oils only', 'Autopex fit check', 'Electric vehicles', 'Oil cap check available', '0W-20 · Grade guidance'].map(label => {
     const group = document.createElement('optgroup');
     group.label = label;
     return group;
@@ -95,10 +51,10 @@ function updateFields(changed) {
   const variants = range.filter(v => year.value >= v.from && year.value <= v.to);
   grouped(engine, 'Select engine', variants.flatMap(v => v.engines), value => variants.filter(v => v.engines.includes(value)));
   const rows = year.value ? variants : model.value ? range : brand;
-  const matched = rows.filter(supported);
-  const names = [...new Set(matched.map(v => profiles[v.rule][0]))];
-  coverage.textContent = !make.value ? 'Local oil matches for selected Kia, Mazda, Perodua and Proton models.' :
-    [ 'Malaysian range · ' + names.join(' or ') + '. Confirm your exact vehicle below.',
+
+
+  coverage.textContent = !make.value ? 'Choose your vehicle for one oil recommendation where a Malaysian match is verified.' :
+    [ 'Choose your year and engine to see the recommended Malaysian oil.',
       'International range only. We have no confirmed Malaysian oil for this selection.',
       'Choose your exact vehicle to see oil requirements and available guidance.',
       'Battery electric · No engine oil required.', 'Selected petrol CR-Vs have a local match after an oil cap check. Choose your exact version.', 'Honda specifies 0W-20 for this selection. This grade is outside our local range.' ][level(rows)];
@@ -190,42 +146,50 @@ form.addEventListener('submit', event => {
   const [title, note, ids = [], international] = profiles[rule] || profiles.review;
   const [car, heading, description, source] = result.children;
   car.textContent = year.value + ' ' + item.make + ' ' + item.model + ' · ' + engine.value;
-  const hasComparison = compareSpecs(item, rule, car.textContent);
+
   heading.textContent = ids.length ? 'XADO ' + title : title;
   coverage.textContent = ids.length ? 'Malaysian range · ' + title : international ? 'International range only' : title;
-  if (hasComparison) {
-    heading.textContent = 'Which XADO oil fits your ' + item.model + '?';
-    coverage.textContent = 'Confirm the specification for your engine';
-  }
+
   const primary = result.querySelector('#fit-product');
   primary.hidden = !ids.length;
+  if (!ids.length) {
+    primary.removeAttribute('href');
+    primary.querySelector('img').removeAttribute('src');
+    primary.querySelector('img').alt = '';
+    primary.querySelector('span').textContent = '';
+  }
   if (ids.length) {
     const card = [...oils].find(oil => oil.getAttribute('href') === 'product-' + ids[0] + '.html');
     primary.href = card.href;
     primary.querySelector('img').src = card.querySelector('img').src;
+    primary.querySelector('img').alt = title;
     primary.querySelector('span').textContent = 'View ' + title + ' →';
   }
-  description.textContent = hasComparison ? 'We haven’t verified your exact engine. These are Malaysian catalogue options by specification only.' : note;
+  description.textContent = note;
   if (rule === 'honda' && engine.value.includes('e:HEV')) {
     heading.textContent = 'SAE 0W-20 · Honda hybrid';
     coverage.textContent = '0W-20 · Outside our Malaysian range';
     description.textContent = 'Honda lists 0W-20 for this hybrid. The required oil standard depends on the version. Our local 5W-30 and 5W-40 oils are different grades.';
   }
+  const pending = !ids.length && !international && !needsCap && rule !== 'ev' && rule !== 'hondaService' && rule !== 'honda';
+  if (pending && ['review','vin','approval','equipment'].includes(rule)) {
+    heading.textContent = 'Let Autopex check your ' + item.model;
+    description.textContent = 'We haven’t verified a Malaysian oil for this engine. Tap Ask Autopex to send your vehicle details. Our team can check the fit and recommend one oil.';
+    coverage.textContent = 'Autopex fit check';
+  }
   source.href = item.link;
+  source.hidden = pending;
   const details = result.querySelector('.formula-link');
   details.hidden = !international;
   if (international) details.href = international;
   else details.removeAttribute('href');
   result.querySelector('.availability').hidden = !international;
-  source.textContent = rule === 'hondaService' ? 'Honda Malaysia service schedule' : needsCap || ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
-  for (const oil of oils) {
-    const rank = ids.findIndex(id => oil.getAttribute('href') === 'product-' + id + '.html');
-    oil.hidden = rank < 0;
-    oil.querySelector('.more').firstChild.textContent = rank === 0 ? 'View our pick ' : 'View alternative ';
-  }
-  statusLine.textContent = rule === 'hondaService' || (rule === 'honda' && engine.value.includes('e:HEV')) ? '0W-20 · Outside our range' : hasComparison ? 'Vehicle fit needs confirmation' : rule === 'crvCap' ? 'Oil cap check needed' : rule === 'crvC2' ? 'Match for ACEA C2 cap' : international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length === 1 ? 'Suitable alternative' : ids.length ? 'Our pick & alternative' : 'No confirmed match';
-  help.hidden = item.rule === 'ev' || hasComparison;
+  source.textContent = rule === 'cherySP' ? 'Chery Malaysia service schedule' : rule === 'hondaService' ? 'Honda Malaysia service schedule' : needsCap || ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
+  for (const oil of oils) oil.hidden = true;
+  statusLine.textContent = rule === 'hondaService' || (rule === 'honda' && engine.value.includes('e:HEV')) ? '0W-20 · Outside our range' : rule === 'crvCap' ? 'Oil cap check needed' : rule === 'crvC2' ? 'Match for ACEA C2 cap' : international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length ? 'Malaysian range' : 'Ask for a vehicle check';
+  help.hidden = item.rule === 'ev';
   enquiry();
+  if (pending) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, please recommend one Malaysian XADO oil for my ' + car.textContent + ' and explain why it fits. Please let me know if you need more details.');
   if (ids.length) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, can I get a price for ' + title + ' for my ' + car.textContent + (rule === 'crvC2' ? ' with original ACEA C2 cap and GPF' : '') + '?');
   if (international) help.href = whatsapp + '?text=' + encodeURIComponent('Hi Autopex, the finder shows ' + title + ' outside your Malaysian range for my ' + car.textContent + '. Can you advise on local options?');
   result.hidden = false;

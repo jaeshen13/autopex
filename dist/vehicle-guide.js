@@ -4,6 +4,7 @@
 // RED BOOST 10W-40 SL/CF: https://xado.ua/masla/avtomobilnie-motornie-masla/polusynteticheskie-motornie-masla/napivsintetichna-oliva-xado-atomic-oil-10w-40-sl-cf-red-boost
 // Fourth profile field links to an international formula outside the Autopex range.
 export const profiles = {
+  cherySP: ["RED BOOST 5W-30 C3 Pro","Chery Malaysia lists 5W-30 SP for this engine’s oil change. This fully synthetic oil matches that viscosity and API SP rating. The match is based on the service schedule, not a formal Chery approval.",[2]],
   hondaService: ["SAE 0W-20 · Honda Malaysia","Honda Malaysia uses 0W-20 in the service package for this model. Choose a 0W-20 oil meeting Honda’s full requirements. Autopex does not currently list this grade."],
   crvCap: ["Check the oil cap marking","Honda lists different oils depending on the exhaust filter. Look at the original engine oil filler cap without removing it. If the cap has been replaced or you’re unsure, ask Autopex."],
   crvC2: ["LX AMC Black Edition 5W-30 C23","For petrol CR-Vs with a gasoline particulate filter and the original ACEA C2 cap, Honda allows 5W-30 ACEA C2. Black Edition C23 lists ACEA C2/C3. This match applies only to that version.",[21]],
@@ -220,8 +221,10 @@ export const ranges = [
   {"make":"Toyota","model":"Innova","from":2017,"to":2022,"engines":["2.0 petrol"],"rule":"review","link":"https://www.toyota.com.my/en/servicing-and-support/owners-manuals.html"},
   {"make":"Toyota","model":"Veloz","from":2023,"to":2026,"engines":["1.5 petrol"],"rule":"review","link":"https://www.toyota.com.my/en/servicing-and-support/owners-manuals.html"},
   {"make":"Toyota","model":"Avanza","from":2012,"to":2021,"engines":["1.5 petrol"],"rule":"review","link":"https://www.toyota.com.my/en/servicing-and-support/owners-manuals.html"},
-  {"make":"Chery","model":"Omoda 5","from":2024,"to":2025,"engines":["1.5 turbo petrol"],"rule":"review","link":"https://www.chery.my/wp-content/uploads/2025/08/Chery_Service_Maintenance_Schedule_OMODA_5_2025.pdf#page=1"},
-  {"make":"Chery","model":"Tiggo 7 Pro","from":2024,"to":2025,"engines":["1.6 turbo petrol"],"rule":"review","link":"https://www.chery.my/wp-content/uploads/2025/07/Chery-Service-Pricing-Guide_TIGGO-7-PRO_2025-2.pdf#page=1"},
+  {"make":"Chery","model":"Omoda 5","from":2024,"to":2024,"engines":["1.5 turbo petrol"],"rule":"cherySP","link":"https://www.chery.my/wp-content/uploads/2024/05/Chery-Service-Maintenance-Schedule_OMODA-5_250324.pdf#page=1"},
+  {"make":"Chery","model":"Omoda 5","from":2025,"to":2025,"engines":["1.5 turbo petrol"],"rule":"cherySP","link":"https://www.chery.my/wp-content/uploads/2025/07/Chery-Service-Maintenance-Schedule_OMODA-5_2025-1.pdf#page=1"},
+  {"make":"Chery","model":"Tiggo 7 Pro","from":2024,"to":2024,"engines":["1.6 turbo petrol"],"rule":"review","link":"https://www.chery.my/wp-content/uploads/2024/07/Chery-Service-Pricing-Guide_TIGGO-7-PRO-Updated-July-2024.pdf#page=1"},
+  {"make":"Chery","model":"Tiggo 7 Pro","from":2025,"to":2025,"engines":["1.6 turbo petrol"],"rule":"cherySP","link":"https://www.chery.my/wp-content/uploads/2025/07/Chery-Service-Pricing-Guide_TIGGO-7-PRO_2025-2.pdf#page=1"},
   {"make":"Chery","model":"Tiggo 8 Pro","from":2024,"to":2025,"engines":["2.0 turbo petrol"],"rule":"cheryC5","link":"https://www.chery.my/wp-content/uploads/2025/08/Chery-Service-Maintenance-Schedule_TIGGO-8-PRO_2025.pdf#page=1"},
   {"make":"Chery","model":"Tiggo 7 PHEV","from":2025,"to":2025,"engines":["1.5 plug-in hybrid"],"rule":"cheryC5","link":"https://www.chery.my/wp-content/uploads/2025/10/Chery-Service-Maintenance-Schedule_TIGGO-7-PHEV_2025.pdf#page=1"},
   {"make":"Mitsubishi","model":"Xpander","from":2021,"to":2025,"engines":["1.5 MIVEC petrol"],"rule":"review","link":"https://www.mitsubishi-motors.com.my/maintenance-schedule/"},
