@@ -147,3 +147,20 @@ if (saved && !initial) {
     else { make.value = ''; updateFields(make); }
   }
 }
+
+const quick = document.querySelector('.quick-oil');
+if (quick) {
+  const pick = quick.querySelector('select');
+  options(pick, 'Select car make', makes);
+  quick.querySelector('b').textContent = modelCount + ' models';
+  quick.hidden = false;
+  pick.addEventListener('change', () => {
+    if (!pick.value) return;
+    make.value = pick.value;
+    pick.value = '';
+    updateFields(make);
+    switchMode(false);
+    form.scrollIntoView({block:'start'});
+    model.focus({preventScroll:true});
+  });
+}
