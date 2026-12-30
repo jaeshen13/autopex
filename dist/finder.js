@@ -1,4 +1,4 @@
-import { ranges as vehicles, profiles } from './vehicle-guide.js?v=29';
+import { ranges as vehicles, profiles } from './vehicle-guide.js?v=31';
 
 const finder = document.querySelector('.lookup');
 const form = finder.querySelector('form');
@@ -181,9 +181,18 @@ form.addEventListener('submit', event => {
   source.hidden = pending;
   const details = result.querySelector('.formula-link');
   details.hidden = !international;
-  if (international) details.href = international;
-  else details.removeAttribute('href');
-  result.querySelector('.availability').hidden = !international;
+  const photo = details.querySelector('img');
+  if (international) {
+    details.href = international;
+    photo.src = rule === 'protonSP' || rule === 'hondaSP' ? 'red-boost-sp-5w30.jpg' : 'black-sp-0w20.webp';
+    photo.alt = title;
+    details.querySelector('strong').textContent = title.replace('W-', 'W‑');
+  } else {
+    details.removeAttribute('href');
+    photo.removeAttribute('src');
+    photo.alt = '';
+    details.querySelector('strong').textContent = '';
+  }
   source.textContent = rule === 'cherySP' ? 'Chery Malaysia service schedule' : rule === 'hondaService' ? 'Honda Malaysia service schedule' : needsCap || ids.length || international ? 'View oil specifications in the manual' : 'Manufacturer information';
   for (const oil of oils) oil.hidden = true;
   statusLine.textContent = rule === 'hondaService' || (rule === 'honda' && engine.value.includes('e:HEV')) ? '0W-20 · Outside our range' : rule === 'crvCap' ? 'Oil cap check needed' : rule === 'crvC2' ? 'Match for ACEA C2 cap' : international ? 'International range only' : item.rule === 'ev' ? 'Electric vehicle' : ids.length ? 'Malaysian range' : 'Ask for a vehicle check';

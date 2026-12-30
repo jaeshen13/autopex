@@ -27,10 +27,10 @@ export const profiles = {
   review: ["Let us check your engine","We haven’t confirmed a suitable oil for this Malaysian variant. Tap Ask Autopex to send your vehicle details for a check."],
   ranger: ["Ford diesel oil check","Ford specifies different oils by fuel sulphur level. Ask Autopex to check the Ford standard for your engine and market."],
   axiaE: ["RED BOOST 5W-30 C3 Pro","Perodua specifies 0W-20 in the service schedule. Its viscosity chart also allows 5W-30. This API SP alternative covers API SN for the 1KR-DE2. Use 0W-20 for scheduled servicing.",[2,21]],
-  protonSP: ["XADO RED BOOST 5W-30 SP","Proton lists 5W-30, API SP and ILSAC GF-6A. Choose the SP formulation. Our local C3 Pro has a different specification.",[],"https://xado.ua/masla/avtomobilnie-motornie-masla/synthetic-motornie-masla/sintetichna-oliva-xado-atomic-oil-5w-30-sp-red-boost"],
-  hondaSP: ["XADO RED BOOST 5W-30 SP","Honda allows 5W-30 for this petrol engine. The SP Resource Conserving formulation meets the fuel-efficient API requirement. Our local C3 Pro is a different formulation.",[],"https://xado.ua/masla/avtomobilnie-motornie-masla/synthetic-motornie-masla/sintetichna-oliva-xado-atomic-oil-5w-30-sp-red-boost"],
-  hybridSP: ["XADO AMC Black Edition 0W-20 SP","Honda specifies 0W-20 for this hybrid. This resource-conserving API SP oil covers the earlier petrol standard.",[],"https://xado.ua/ru/masla/avtomobilnie-motornie-masla/synthetic-motornie-masla/motorna-oliva-xado-atomic-oil-0w-20-sp-amc-black-edition-sintetichna"],
-  nissanSP: ["XADO AMC Black Edition 0W-20 SP","Nissan lists 0W-20. This API SP oil carries ILSAC GF-6A and GF-5. Our local Black Edition grades differ.",[],"https://xado.ua/ru/masla/avtomobilnie-motornie-masla/synthetic-motornie-masla/motorna-oliva-xado-atomic-oil-0w-20-sp-amc-black-edition-sintetichna"]
+  protonSP: ["XADO RED BOOST 5W-30 SP","Proton lists 5W-30, API SP and ILSAC GF-6A. Choose the SP formulation. Our local C3 Pro has a different specification.",[],"https://xado.ua/motorni-olyvy/motorni-olyvy-dlya-komercijnyh-avto/ha-26285uk-ua"],
+  hondaSP: ["XADO RED BOOST 5W-30 SP","Honda allows 5W-30 for this petrol engine. The SP Resource Conserving formulation meets the fuel-efficient API requirement. Our local C3 Pro is a different formulation.",[],"https://xado.ua/motorni-olyvy/motorni-olyvy-dlya-komercijnyh-avto/ha-26285uk-ua"],
+  hybridSP: ["XADO AMC Black Edition 0W-20 SP","Honda specifies 0W-20 for this hybrid. This resource-conserving API SP oil covers the earlier petrol standard.",[],"https://www.xado.com/blackeditionoils"],
+  nissanSP: ["XADO AMC Black Edition 0W-20 SP","Nissan lists 0W-20. This API SP oil carries ILSAC GF-6A and GF-5. Our local Black Edition grades differ.",[],"https://www.xado.com/blackeditionoils"]
 };
 
 export const ranges = [

@@ -97,3 +97,12 @@
 #cap-mark{min-width:0;width:min(100%,410px);font:550 16px Saira,sans-serif;background:white;color:#10151c;border:1px solid #85919e;border-radius:5px;height:50px;padding:0 8px}
 #car-result #fit-product img{padding:4px}
 #car-result #fit-product span{overflow-wrap:anywhere}
+
+#car-result .formula-link:not([hidden]){display:flex;align-items:center;gap:clamp(12px,2vw,26px);padding:14px;max-width:620px;background:#10151d;color:white;text-decoration:none;border-radius:7px}
+#car-result .formula-link img{object-fit:contain;width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1;background:white;border-radius:4px}
+.formula-link>span{display:grid;gap:6px;font-size:15px;font-weight:500}
+.formula-link small{color:#ff7580;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.formula-link strong{font:800 italic clamp(19px,2vw,28px)/1.14 Saira,sans-serif}
+.formula-link b{text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+#car-result #fit-product img{width:clamp(100px,15vw,164px);height:auto;aspect-ratio:1}
+@media(max-width:520px){#car-result .formula-link:not([hidden]){margin:0;display:grid;justify-items:center;text-align:center}#car-result .formula-link img{width:156px}}
